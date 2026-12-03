@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard • CMS Portofolio</title>
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <!-- Tampil sampai auth selesai dicek -->
+  <div id="loading" class="loading">Memeriksa login...</div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <h1>CMS Portofolio</h1>
+      <div class="topbar-right">
+        <span id="userEmail" class="user-email"></span>
+        <button id="logoutBtn" class="btn-logout">Keluar</button>
+      </div>
+    </header>
+
+    <main class="content">
+  <!-- PROFIL -->
+  <section class="card">
+    <h2>Profil</h2>
+    <div class="photo-field">
+  <p>Foto profil</p>
+  <div id="photoPreview" class="photo-preview"></div>
+  <input type="file" id="photoInput" accept="image/*" />
+  <small>Akan dipotong otomatis menjadi persegi 400×400.</small>
+</div>
+    <form id="profileForm" class="form">
+      <label>Sapaan<input name="greeting" placeholder="Hai, saya" /></label>
+      <label>Nama<input name="name" required /></label>
+      <label>Teks Hero (paragraf)<textarea name="heroDesc" rows="3"></textarea></label>
+      <label>Peran typewriter (pisahkan dengan ;)
+      <textarea name="roles" rows="3" placeholder="Frontend Developer;UI Enthusiast;JavaScript Lover"></textarea></label>
+      <label>Jabatan / Judul<input name="title" placeholder="Web Builder" /></label>
+      <button type="submit" class="btn-primary">Simpan Profil</button>
+    </form>
+  </section>
+
+  <!-- PENDIDIKAN -->
+  <section class="card">
+    <h2>Riwayat Pendidikan</h2>
+    <div id="eduList" class="list"></div>
+    <form id="eduForm" class="form">
+      <label>Institusi<input name="institution" required /></label>
+      <label>Program<input name="degree" required /></label>
+      <label>Tahun<input name="year" /></label>
+      <label>IPK<input name="ipk" /></label>
+      <label>Deskripsi<textarea name="description" rows="2"></textarea></label>
+      <label>Urutan<input name="order" type="number" value="1" /></label>
+      <label>Link PDDikti<input name="pddiktiUrl" type="url" placeholder="https://pddikti.kemdiktisaintek.go.id/..." /></label>
+      <button type="submit" class="btn-primary">Tambah Pendidikan</button>
+    </form>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section class="card">
+    <h2>Keahlian</h2>
+    <div id="skillList" class="list"></div>
+    <form id="skillForm" class="form inline">
+      <input name="name" placeholder="Nama keahlian, misal: Firebase" required />
+      <input name="order" type="number" value="1" class="small" />
+      <button type="submit" class="btn-primary">Tambah</button>
+    </form>
+  </section>
+
+<section class="card">
+  <h2>Pengalaman Kerja</h2>
+  <div id="expList" class="list"></div>
+
+  <form id="expForm" class="form">
+    <label>Nama perusahaan<input name="company" required /></label>
+    <label>Brand / nama produk<input name="brand" placeholder="Tiketux" /></label>
+    <label>Periode perusahaan<input name="period" placeholder="Mar 2025 – Des 2026" /></label>
+    <label>Urutan<input name="order" type="number" value="1" /></label>
+
+    <h3>Jabatan (opsional)</h3>
+    <p class="hint">Kamu Bisa Menambahkan Lebih dari 1 Jabatan</p>
+
+    <div id="roleFields"></div>
+
+    <button type="button" id="addRoleBtn" class="btn-outline">+ Tambah jabatan</button>
+    <button type="submit" class="btn-primary">Simpan Perusahaan</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Proyek</h2>
+  <div id="projList" class="list"></div>
+
+  <form id="projForm" class="form">
+    <label>Judul<input name="title" required /></label>
+    <label>Deskripsi singkat<textarea name="description" rows="3" required></textarea></label>
+    <label>Highlight fitur/keahlian (satu per baris)
+      <textarea name="highlights" rows="4" placeholder="Integrasi Firebase&#10;Responsive design"></textarea>
+    </label>
+    <label>Tags (pisahkan dengan koma)<input name="tags" placeholder="JavaScript, Firebase, CSS" /></label>
+    <label>Link proyek (opsional)<input name="link" type="url" placeholder="https://..." /></label>
+    <label>Urutan<input name="order" type="number" value="1" /></label>
+    <label>Gambar (minimal 2)
+  <input type="file" id="imgInput" accept="image/*" />
+</label>
+<div id="imgPreview" class="img-preview"></div>
+<p class="hint">Pilih gambar satu per satu atau berkali-kali. Klik × untuk menghapus.</p>
+    <button type="submit" class="btn-primary">Simpan Proyek</button>
+    <p id="projStatus" class="hint"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Kontak</h2>
+  <form id="contactForm">
+    <select name="type" id="contactType" required>
+      <option value="email">E-mail</option>
+      <option value="whatsapp">WhatsApp</option>
+      <option value="linkedin">LinkedIn</option>
+      <option value="instagram">Instagram</option>
+    </select>
+    <input name="value" id="contactValue" required placeholder="Alamat e-mail" />
+    <input name="order" type="number" placeholder="Urutan" value="0" />
+    <button type="submit">Tambah</button>
+  </form>
+  <div id="contactList"></div>
+</section>
+</main>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
